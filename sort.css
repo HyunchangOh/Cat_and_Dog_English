@@ -1,0 +1,223 @@
+body {
+    display: flex;
+    flex-direction: column; /* Allow flex items to stack vertically */
+    align-items: flex-start; /* Changed from center to flex-start */
+    height: 100vh;
+    margin: 0;
+    padding-left: 15%; /* Increased padding to shift everything right */
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+    text-align: center; /* Center text for body elements */
+}
+
+#header {
+    text-align: center;
+    padding: 20px;
+    margin: 40px 40px 40px 0; /* Reduced left margin */
+    background-color: #fff;
+    width: 60%;
+    box-sizing: border-box;
+    border: 1px solid #ccc; /* Adjusted to fit with the general style */
+}
+
+#header h1 {
+    margin: 0;
+    font-size: 2vw;
+}
+
+#header p {
+    margin: 10px 0 0;
+    font-size: 1.5vw;
+}
+
+#tom {
+    position: absolute;
+    top: calc(40px + 35vh); /* Moved down from 32vh to 35vh */
+    right: 8vw; /* Increased from 4vw to give more space */
+    width: 10vw;
+    min-width: 100px;
+    max-width: 150px;
+    height: 150px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+    max-height: calc(100vh - 80px);
+    overflow: visible;
+}
+
+#tom img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.speech-bubble {
+    position: absolute;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+    font-size: 1.2em; /* Increased from 16px to 1.2em */
+    width: 200px;
+    text-align: center;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 10px;
+    z-index: 1000;
+}
+
+#picture-frame {
+    width: 65%; /* Slightly reduced from 70% */
+    min-width: 45vw; /* Slightly reduced from 50vw */
+    height: 50vh;
+    border: 1px solid #ccc;
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin: 0;
+    margin-right: 5%; /* Add right margin to balance the layout */
+    background-color: #fff;
+}
+
+#picture-container {
+    overflow-x: auto; /* Enable horizontal scrolling */
+    overflow-y: hidden; /* Hide vertical scrollbar */
+    white-space: nowrap; /* Prevent wrapping of images */
+}
+
+#picture-queue {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+    animation: slide-in 0.5s forwards;
+}
+
+.sortable-item {
+    position:relative;
+    z-index: 2;
+    width: auto;
+    height: 150%; /* Adjust height as needed */
+    max-width: 20vw; /* Adjust max-width as needed */
+    margin-right: 10px; /* Add spacing between items */
+    transition: transform 0.3s ease;
+    cursor: grab;
+    border-radius: 10px; /* Rounded corners for square shape */
+    overflow: hidden; /* Hide overflow for rounded corners */
+}
+
+@keyframes slide-in {
+    from {
+        transform: translateX(-100%);
+    }
+    to {
+        transform: translateX(0);
+    }
+}
+
+#congratulation-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    display: none;
+}
+
+#congratulation-message h2 {
+    color: green;
+}
+
+#congratulation-message p {
+    font-size: 18px;
+}
+
+.instruction {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: absolute;
+    width: 100%;
+    left:0;
+}
+
+.arrow-up, .arrow-down {
+    width: 0;
+    height: 0;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+}
+
+.arrow-up {
+    border-bottom: 10px solid black;
+}
+
+.arrow-down {
+    border-top: 10px solid black;
+}
+
+.instruction p {
+    margin: 5px 0;
+    left:0;
+    font-size: 14px;
+    color: #333;
+}
+
+#up {
+    top: 10%; /* Adjust top position as needed */
+    left:30%;
+}
+
+#down {
+    /* position:relative; */
+    z-index:1;
+    bottom: 10%; /* Adjust bottom position as needed */
+    left:30%;
+}
+
+#next {
+    display: none;
+}
+
+#next-button {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#text-box {
+    position: absolute;
+    top: 70%;
+    right: 20vw;
+    transform: translateY(-50%);
+    width: 200px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    padding: 10px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+#redirect-button {
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}

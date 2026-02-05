@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Swipe Game</title>
+    <link rel="stylesheet" href="sort.css">
+    <style>
+        .sortable-item {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="header">
+        <h1>2. Label and Train Data</h1>
+        <p>
+            To teach the machine what cats and dogs are, we need to tell it which image shows which animal. This process is called <b>"Labeling"</b>, and feeding the labeled data to the machine is called <b>"Training"</b>.
+        </p>
+    </div>
+
+    <div id="tom">
+        <img src="tom.jpg" alt="Tom">
+        <div class="speech-bubble" id="tomBubble">What kind of animal is this?</div>
+        <div id="next">
+            All data has been labeled.
+            <button id="next-button">Next</button>
+        </div>
+    </div>
+
+    <div id="text-box" style="display: none;">
+        <p>We labelled all the data.</p>
+        <button id="redirect-button">Next</button>
+    </div>
+    
+    <div id="picture-frame">
+        <div class="instruction" id="up">
+            <div class="arrow-up"></div>
+            <p>
+                Swipe up for dogs!</p>
+        </div>
+        <div id="picture-queue">
+            <img class="sortable-item" src="item1.jpg" alt="Item 1">
+            <img class="sortable-item" src="item2.jpg" alt="Item 2">
+            <img class="sortable-item" src="item3.jpg" alt="Item 3">
+            <img class="sortable-item" src="item4.jpg" alt="Item 4">
+            <img class="sortable-item" src="item5.jpg" alt="Item 5">
+        </div>
+        <div class="instruction" id="down">
+            <div class="arrow-down"></div>
+            <p>Swipe down for cats!</p>
+        </div>
+    </div>
+    <div id="congratulation-message"></div>
+    <script src="sort.js"></script>
+</body>
+</html>
